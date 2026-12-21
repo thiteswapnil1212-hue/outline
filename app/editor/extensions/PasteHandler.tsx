@@ -13,6 +13,7 @@ import { codeLanguages } from "@shared/editor/lib/code";
 import isMarkdown from "@shared/editor/lib/isMarkdown";
 import normalizePastedMarkdown from "@shared/editor/lib/markdown/normalize";
 import { isRemoteTransaction } from "@shared/editor/lib/multiplayer";
+import normalizeNestedLists from "@shared/editor/lib/normalizeNestedLists";
 import { recreateTransform } from "@shared/editor/lib/prosemirror-recreate-transform";
 import { isInCode } from "@shared/editor/queries/isInCode";
 import { isList } from "@shared/editor/queries/isList";
@@ -57,7 +58,7 @@ export default class PasteHandler extends Extension {
               // Fixes double paragraphs when pasting from Dropbox Paper
               html = html.replace(/<div><br><\/div>/gi, "<p></p>");
             }
-            return html;
+            return normalizeNestedLists(html);
           },
           transformPasted: (slice) => this.replaceSignedUrls(slice),
           handleDOMEvents: {
